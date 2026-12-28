@@ -1,0 +1,30 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: DotNet-TargetDotNet-28Dec
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: DotNet-TargetDotNet-28Dec
+    sonarqube.org/project-key: dotnet-targetdotnet-28dec
+    github.com/project-slug: BackstageSSPPoC/DotNet-TargetDotNet-28Dec
+    argocd/app-name: dotnet-targetdotnet-28dec-dev
+    prometheus.io/rule: "kube_pod_status_phase{pod=~'dotnet-targetdotnet-28dec.*'}|phase,kube_pod_container_status_restarts_total{pod=~'dotnet-targetdotnet-28dec.*'}|container"
+    prometheus.io/alert: "KubePodCrashLooping,KubeDeploymentReplicasMismatch,KubePodNotReady,KubeContainerWaiting,KubeContainerOOMKilled,KubeDeploymentRolloutStuck"
+    prometheus.io/labels: "namespace=dev"
+    grafana/overview-dashboard: 'http://34.29.242.32/grafana/d/ffuuiuytw0f0gb/backstage-view?var-pod_prefix=dotnet-targetdotnet-28dec&var-namespace=dev&kiosk' 
+  tags:
+    - dotnet
+    - scaffolded
+spec:
+  type: service
+  lifecycle: Dev
+  owner: group:default/admin
+  system: dssp-platform
+  dependsOn:
+    - resource:default/github-actions
+    - resource:default/argocd
+    - resource:default/k8s-manifests
+    - resource:default/sonarqube
+    - resource:default/dockerhub-registry
+    - resource:default/prometheus
+    - resource:default/grafana
